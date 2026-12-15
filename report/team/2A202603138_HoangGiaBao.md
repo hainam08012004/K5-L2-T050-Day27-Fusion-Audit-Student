@@ -16,7 +16,7 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): Phụ trách mã mở rộng trong `scripts/fusion_checks_l2.py` (`iou_2d_3d`, `ground_contact`), xuất `ket-qua/track_health_01..04.csv`, `ket-qua/flags_01..04.csv` (cập nhật `checked=yes`, `correct=yes`), khởi tạo header `ket-qua/flags_holdout.csv` (chưa có gói `seq05`), và ghi 2 lượt kiểm chéo `sequence_02` trong `ket-qua/audit_log.csv`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`): Phụ trách mã mở rộng trong `scripts/fusion_checks_l2.py` (`iou_2d_3d`, `ground_contact`), xuất `ket-qua/track_health_01..04.csv`, `ket-qua/flags_01..04.csv` (cập nhật `checked=yes`, `correct=yes`), chạy đúng 1 lần `sequence_05` sau tag `lock-d27` ra `ket-qua/flags_holdout.csv` (`3/3` `checked=yes`, `correct=yes`), và ghi 2 lượt kiểm chéo `sequence_02` trong `ket-qua/audit_log.csv`.
 
 ## 4. Exit ticket (3 câu)
 

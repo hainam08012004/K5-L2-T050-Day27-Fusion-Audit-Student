@@ -15,8 +15,8 @@
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Nguyen Hai Nam | 2A202603309 | hainam08012004@users.noreply.github.com | P1 | Trưởng nhóm & Điều phối (giữ giờ, cập nhật tập trung `TEAM.md`, khóa `lock-d27`, merge nhánh, tổng hợp `group_report.md`, soát `submit`) |
 |   2 | Do Thi Kim Oanh | 2A202604034 | 26ai.oanhdtk@vinuni.edu.vn | P2 | Trưởng guideline & Slide (`thresholds.yaml` từ phân bố, kiểm ảnh `seq01`/`seq05`, tổng hợp 6 slide `present.pdf`) |
-|   3 | Do Anh Hoang | 2A202604061 | anhhoang100501@gmail.com | P3 | Người chạy lệnh & Kỹ thuật Python (`labkit`, `fusion_checks_l2.py` Nhánh B, `track_health_01..04.csv`, `flags_01..04.csv`, `flags_holdout.csv` sau `lock-d27`) |
-|   4 | Hoang Gia Bao | 2A202603138 | 26ai.baohg@vinuni.edu.vn | P4 | Trưởng nhật ký (người duy nhất ghi `audit_log.csv` ≤ 30 lượt, kiểm ảnh `seq03`, viết `check_report.md` kèm CUSUM/hồi quy) |
+|   3 | Hoang Gia Bao | 2A202603138 | baohoanggia9@gmail.com | P3 | Người chạy lệnh & Kỹ thuật Python (`labkit`, `fusion_checks_l2.py` Nhánh B, `track_health_01..04.csv`, `flags_01..04.csv`, `flags_holdout.csv` sau `lock-d27`) |
+|   4 | Do Anh Hoang | 2A202604061 | anhhoang100501@gmail.com | P4 | Trưởng nhật ký (người duy nhất ghi `audit_log.csv` ≤ 30 lượt, kiểm ảnh `seq03`, viết `check_report.md` kèm CUSUM/hồi quy) |
 |   5 | Nguyen Thanh Dat | 2A202603258 | nguyenthanhdatvn2005@gmail.com | P5 | Trưởng QC & Kiểm chứng Hold-out (kiểm ảnh `seq03`/`seq05`, lập `qc6.csv` và `decision.md` theo đơn vị nhỏ nhất) |
 |   6 | Dang Thi Van Ly | 2A202603315 | Dang-Van-Ly@users.noreply.github.com | P6 | Chuyên viên kiểm chứng hình ảnh & Xưởng CVAT (T1 `seq01 f0`, kiểm ảnh `seq01`/`seq04`, `cvat_features.md` và `ket-qua/tinh-nang/`) |
 
