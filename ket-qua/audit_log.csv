@@ -18,3 +18,10 @@ sequence_03,12,6,cam01,P4,Xac nhan co implied_speed T6 tai f12,Tai f12 T6 nhay v
 sequence_04,5,5,cam01,P6,Xac nhan co size_plausible tren T5 l=9.50m,Cuboid T5 dai gap doi xe con tren anh (l=9.50 m; lech tam 8.3 px)
 sequence_04,6,90,cam01,P6,Xac nhan co no_support tren T90 f4-11,Cuboid T90 nam tren mat duong trong khong co xe va 0 diem LiDAR
 sequence_04,6,90,cam05,P6,Doi chieu cheo cam05 xac nhan box ma T90,Tren cam05 tai vi tri T90 cung khong co xe va 0 box 2D -> xac nhan ghost box
+sequence_05,11,5,cam01,P5,Hold-out: kiem tra xe do T5 truoc moc calib_step f12,Cuboid T5 khop sat than xe do (lech 0.5 px; 362 diem LiDAR)
+sequence_05,12,5,cam01,P5,Hold-out: xac nhan calib_step cam01 tai f12 tren xe do T5,Cuboid T5 dich sang trai xe do 11.8 px du xe dung yen
+sequence_05,12,7,cam01,P5,Hold-out: so sanh xe chay T7 cung cam01 tai f12,Cuboid xe chay T7 cung dich sang trai 10.9 px nhu xe do -> lech calibration
+sequence_05,14,3,cam05,P2,Hold-out: kiem tra vi tri T3 truoc nhay implied_speed f14-15,Tai f14 T3 la xe do ben phai (x=18.9m y=-6.1m) l=4.40 m (lech 1.0 px)
+sequence_05,15,3,cam05,P2,Hold-out: xac nhan co implied_speed T3 tai f15,Tai f15 T3 nhay sang xe chay mau tim lan trai (x=13.6m y=1.8m) cua T8 -> trao ID
+sequence_05,14,8,cam05,P2,Hold-out: kiem tra vi tri T8 truoc nhay implied_speed f14-15,Tai f14 T8 la xe chay lan trai (x=14.3m y=1.8m) l=4.31 m (lech 0.3 px)
+sequence_05,15,8,cam05,P2,Hold-out: xac nhan co implied_speed T8 tai f15,Tai f15 T8 nhay ve xe do ben phai (x=18.9m y=-6.0m) cua T3 -> trao ID
