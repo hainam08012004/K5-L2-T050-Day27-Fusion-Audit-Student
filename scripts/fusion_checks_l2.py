@@ -22,7 +22,7 @@ from day27_geometry import points_in_box, project_box, read_pcd_xyz, velo_to_cam
 DEFAULTS = {
     "calib_deg": 0.5, "calib_min_frames": 3, "moving_px": 6.0, "moving_speed_ms": 1.0,
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
-    "min_points": 10, "match_gate_px": 120,
+    "min_points": 10, "match_gate_px": 120, "iou_min_2d_3d": 0.5, "ground_tol_m": 0.3,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
@@ -201,6 +201,64 @@ def no_support(ctx):
                 bad.append(row["frame"])
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+def _iou_2d(a, b):
+    x0, y0 = max(a[0], b[0]), max(a[1], b[1])
+    x1, y1 = min(a[2], b[2]), min(a[3], b[3])
+    inter = max(0.0, x1 - x0) * max(0.0, y1 - y0)
+    area_a = max(0.0, a[2] - a[0]) * max(0.0, a[3] - a[1])
+    area_b = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+    union = area_a + area_b - inter
+    return inter / union if union > 0 else 0.0
+
+
+@rule("iou_2d_3d")
+def iou_2d_3d(ctx):
+    """2D-3D projection agreement: flag tracks whose projected box IoU with 2D detection stays below threshold."""
+    th, out, size = ctx["th"], [], ctx["calib"]["image_size"]
+    iou_min = th.get("iou_min_2d_3d", 0.5)
+    min_frames = th.get("calib_min_frames", 3)
+    for tid, rows in ctx["tracks"].items():
+        for cam, K in ctx["calib"]["intrinsic"].items():
+            mounts = ctx["calib"]["cam_to_velo_by_frame"][cam]
+            bad, ious = [], {}
+            for row in rows:
+                idx = row["frame"]
+                box = project_box(row, K, velo_to_cam(mounts[idx]), size)
+                if box is None:
+                    continue
+                centre = np.array([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2])
+                if not (0 <= centre[0] <= size[0] and 0 <= centre[1] <= size[1]):
+                    continue
+                dets = ctx["dets"][idx].get(cam) or []
+                if not dets:
+                    continue
+                d_arr = np.array(dets)
+                dists = np.linalg.norm((d_arr[:, :2] + d_arr[:, 2:]) / 2 - centre, axis=1)
+                j = int(dists.argmin())
+                if dists[j] <= th["match_gate_px"]:
+                    val = _iou_2d(box, dets[j])
+                    ious[idx] = val
+                    if val < iou_min:
+                        bad.append(idx)
+            for start, end in runs(bad, min_frames):
+                med_iou = float(np.median([ious[f] for f in range(start, end + 1) if f in ious]))
+                out.append(flag(ctx, "fusion", "iou_2d_3d", f"IoU={med_iou:.2f}", cam, tid, start, end))
+    return out
+
+
+@rule("ground_contact")
+def ground_contact(ctx):
+    """Physical ground constraint: flag cuboids whose bottom (z - h/2) deviates from road plane z = -1.8 m."""
+    tol = ctx["th"].get("ground_tol_m", 0.3)
+    out = []
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - (-1.8)) > tol]
+        for start, end in runs(bad, 2):
+            max_dz = max(abs((r["z"] - r["h"] / 2) - (-1.8)) for r in rows if start <= r["frame"] <= end)
+            out.append(flag(ctx, "label", "ground_contact", f"|dz|={max_dz:.2f}m", "", tid, start, end))
     return out
 
 

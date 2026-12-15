@@ -1,0 +1,20 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_01,7,2,cam03,P6,Kiem tra xe do truoc moc nhay calib_step f8,Khop than xe va box 2D (lech 0.8 px; 376 diem LiDAR)
+sequence_01,8,2,cam03,P6,Xac nhan co calib_step cam03 tai frame 8 tren xe do,Hop cuboid dich sang phai xe do T2 15.8 px du xe dung yen
+sequence_01,10,8,cam03,P6,So sanh xe chay T8 voi xe do T2 tren cam03 f8-19,Xe chay T8 cung dich sang phai 11.8 px tuong tu xe do -> lech calibration
+sequence_01,15,7,cam03,P1,Xac nhan co iou_2d_3d tren T7 f15-19,Hinh chieu cuboid T7 lech phai khoi xe chay 22.7 px (IoU=0.44)
+sequence_01,17,9,cam03,P1,Xac nhan co iou_2d_3d tren T9 f17-19,Hinh chieu cuboid T9 lech phai khoi xe chay 18.6 px (IoU=0.34)
+sequence_01,10,3,cam01,P2,Xac nhan co size_drift tren T3 f10-19,Cuboid T3 keo dai qua dau xe (l=5.44 m vs 4.35 m; 352 diem LiDAR)
+sequence_02,10,2,cam03,P3,Kiem tra cheo xe do tren sequence sach 0 co,Hop cuboid om khit xe do T2 (lech 1.4 px; 371 diem LiDAR)
+sequence_02,10,7,cam03,P3,Kiem tra cheo xe chay tren sequence sach 0 co,Hop cuboid om khit xe chay T7 (lech 0.6 px; 541 diem LiDAR)
+sequence_03,2,1,cam05,P5,Kiem tra xe do T1 tren cam05 trong doan co moving_only,Cuboid T1 khop than xe do (6.6 px do cat mep; xe tinh khong truot)
+sequence_03,2,10,cam05,P5,Xac nhan moving_only va iou_2d_3d tren T10 f2-4,Cuboid xe chay T10 tut lai sau than xe 79.8 px (IoU=0.12) -> lech dong bo
+sequence_03,13,8,cam05,P5,Xac nhan co iou_2d_3d tren xe chay T8 cam05 f12-15,Cuboid T8 tut sau than xe 89.5 px tai f13 (IoU=0.13) -> dong bo keo dai qua f9
+sequence_03,6,2,cam03,P4,Xac nhan co yaw_flip tren T2 f6-9,Mui huong cuboid T2 lat nguoc 180 deg (0 deg thay vi -180 deg)
+sequence_03,11,4,cam01,P4,Kiem tra vi tri T4 truoc buoc nhay implied_speed f11-12,Tai f11 T4 o vi tri gan x=23.0 m (lech 3.3 px; l=4.42 m)
+sequence_03,12,4,cam01,P4,Xac nhan co implied_speed T4 tai f12,Tai f12 T4 nhay sang vi tri xa x=31.5 m cua T6 (trao ID voi T6)
+sequence_03,11,6,cam01,P4,Kiem tra vi tri T6 truoc buoc nhay implied_speed f11-12,Tai f11 T6 o vi tri xa x=31.5 m (lech 0.7 px; l=4.48 m)
+sequence_03,12,6,cam01,P4,Xac nhan co implied_speed T6 tai f12,Tai f12 T6 nhay ve vi tri gan x=23.0 m cua T4 (trao ID voi T4)
+sequence_04,5,5,cam01,P6,Xac nhan co size_plausible tren T5 l=9.50m,Cuboid T5 dai gap doi xe con tren anh (l=9.50 m; lech tam 8.3 px)
+sequence_04,6,90,cam01,P6,Xac nhan co no_support tren T90 f4-11,Cuboid T90 nam tren mat duong trong khong co xe va 0 diem LiDAR
+sequence_04,6,90,cam05,P6,Doi chieu cheo cam05 xac nhan box ma T90,Tren cam05 tai vi tri T90 cung khong co xe va 0 box 2D -> xac nhan ghost box
