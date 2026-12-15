@@ -1,0 +1,15 @@
+# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_01..04.csv.
+calib_deg: 0.5          # tiêu chí lô, không đổi (0.5 deg ~ 8.7 px tại fx=1000 px)
+calib_min_frames: 3     # lý do: camera sạch chỉ dao động đơn lẻ 1 frame; yêu cầu >= 3 frame liên tiếp loại bỏ nhiễu ngẫu nhiên
+moving_px: 6.0          # lý do: trên các camera sạch chênh lệch moving-parked trung vị từ -0.78 đến +1.46 px (tối đa theo frame ~3.5 px); seq03 cam05 lệch 6.3-15.5 px ở frame 0-11 nên 6.0 px tách rõ đuôi đồng bộ
+moving_speed_ms: 1.0    # lý do: 25/41 track tĩnh có speed_ms 0.00-0.75 m/s, 16/41 track chạy 6.77-13.36 m/s; khoảng trống 0.75-6.77 m/s giúp ngưỡng 1.0 m/s phân tách tuyệt đối
+size_cv: 0.05           # lý do: 38/41 track có size_cv=0.0000, 2 track swap ID có 0.0208-0.0210; chỉ seq01 T3 đạt 0.1111 (quy tắc 2*size_cv=0.10 tách đúng T3 không báo giả 0.021)
+yaw_jump_deg: 120       # lý do: 40/41 track có max_yaw_jump_deg=0.0 deg, duy nhất seq03 T2 nhảy 180.0 deg ở frame 6 và 10; đặt 120 deg tách đúng lỗi lật hướng
+v_max_car_ms: 50        # lý do: vận tốc từng bước bình thường tối đa 14.07 m/s across 4 seq; chỉ seq03 T4 & T6 nhảy 84.46 và 84.44 m/s khi swap ID ở frame 11-12
+no_support_frames: 3    # lý do: 40/41 track luôn có 336-735 điểm LiDAR/frame; duy nhất seq04 T90 có 0 điểm suốt 8 frame (4-11); đặt 3 frame để tránh che khuất ngắn hạn
+min_points: 10
+match_gate_px: 120
+iou_min_2d_3d: 0.5      # lý do: nhánh B kiểm chứng đồng thuận 2D-3D; camera sạch IoU > 0.7, các đoạn lệch calib/sync tụt xuống 0.12-0.44
+ground_tol_m: 0.3       # lý do: nhánh B kiểm chứng mặt đất; tất cả track chuẩn có đáy z-h/2 trong [-1.90, -1.71] m quanh z=-1.8 m
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, iou_2d_3d, ground_contact]
