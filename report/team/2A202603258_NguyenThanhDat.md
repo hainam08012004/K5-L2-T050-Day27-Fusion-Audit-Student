@@ -1,10 +1,10 @@
-# Báo cáo cá nhân — DoNgocKhanhLinh-2A20260105
+# Báo cáo cá nhân — NguyenThanhDat-2A202603258
 
 ## 1. Thông tin thành viên
 
-- Họ tên: Do Ngoc Khanh Linh
-- MSSV: 2A20260105
-- Email: linh.dnk260105@example.edu.vn
+- Họ tên: Nguyen Thanh Dat
+- MSSV: 2A202603258
+- Email: nguyenthanhdatvn2005@gmail.com
 - Bí danh & vai trò trong nhóm: P5 — Trưởng QC & Kiểm chứng Hold-out (kiểm ảnh `seq03 cam05` và `seq05 cam01`, lập `ket-qua/qc6.csv` và `ket-qua/decision.md` cho cả 5 sequence)
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
